@@ -5,7 +5,7 @@ import axiosInstance from "../utils/axiosInstance";
 import { logoutUser } from "../redux/authSlice";
 import { useTheme } from "../utils/ThemeContext";
 import logo from "../assets/logo.png";
-import { Home, BriefcaseBusiness, Plus, MessageCircle, X, Menu, User, Settings, CircleHelp, LogOut, Bell } from "lucide-react";
+import { Home, BriefcaseBusiness, Plus, MessageCircle, X, Menu, User, Settings, CircleHelp, LogOut, Bell, Users } from "lucide-react";
 
 const STUDENT_LINKS = [
   { to: "/", label: "Home", icon: Home },
@@ -24,6 +24,7 @@ const RECRUITER_LINKS = [
 const ADMIN_LINKS = [
   { to: "/admin", label: "Dashboard", icon: Home },
   { to: "/admin/pending-jobs", label: "Pending Jobs", icon: BriefcaseBusiness },
+  { to: "/admin/leads", label: "Leads", icon: Users },
 ];
 
 const menuLinksFor = (isEmployer) => [

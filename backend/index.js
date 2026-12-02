@@ -12,11 +12,13 @@ import { app, server } from "./utils/socket.js";
 import notificationRoute from "./routes/notification.routes.js";
 import adminRoute from "./routes/admin.routes.js";
 import supportRoute from "./routes/support.routes.js";
+import leadRoute from "./routes/lead.routes.js";
 
 dotenv.config({});
 
 //Middleware
-app.use(express.json());
+// rawBody is needed to verify the signature on Facebook webhooks
+app.use(express.json({ verify: (req, res, buf) => { req.rawBody = buf; } }));
 app.use(express.urlencoded({extended:true}))
 app.use(cookieParser());
 
@@ -37,6 +39,7 @@ app.use("/api/v1/message",messageRoute);
 app.use("/api/v1/notification", notificationRoute);
 app.use("/api/v1/admin", adminRoute);
 app.use("/api/v1/support", supportRoute);
+app.use("/api/v1/lead", leadRoute);
 
 connectDB().then(()=>{
     server.listen(PORT,()=>{
